@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProCourse X | Ultra Modern Learning</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-dark: #0a0a0f;
+      --bg-card: rgba(20, 20, 30, 0.8);
+      --primary: #00d4ff;
+      --secondary: #7b61ff;
+      --accent: #ff4d8d;
+      --success: #00ff9d;
+      --text-light: #ffffff;
+      --text-dim: #b0b0c0;
+      --gradient-primary: linear-gradient(135deg, var(--primary), var(--secondary));
+      --gradient-accent: linear-gradient(135deg, var(--accent), #ff6b9d);
+      --glass: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.3);
+      --radius-3xl: 2rem;
+      --radius-2xl: 1.5rem;
+      --radius-xl: 1rem;
+      --radius-lg: 0.75rem;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-dark);
+      color: var(--text-light);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 10% 20%, rgba(0, 212, 255, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(123, 97, 255, 0.1) 0%, transparent 40%);
+      z-index: -1;
+    }
+
+    /* NEON GLOW EFFECTS */
+    .neon-glow {
+      position: relative;
+    }
+
+    .neon-glow::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: var(--gradient-primary);
+      border-radius: inherit;
+      filter: blur(10px);
+      opacity: 0.3;
+      z-index: -1;
+      animation: glowPulse 3s infinite alternate;
+    }
+
+    @keyframes glowPulse {
+      0% { opacity: 0.2; }
+      100% { opacity: 0.4; }
+    }
+
+    /* CUSTOM SCROLLBAR */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--gradient-primary);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--gradient-accent);
+    }
+
+    /* =====================
+       SPLASH SCREEN
+    ====================== */
+    #splash {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      animation: splashOut 0.8s ease forwards 3s;
+    }
+
+    .splash-logo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .logo-orb {
+      width: 60px;
+      height: 60px;
+      background: var(--gradient-primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: white;
+      animation: orbFloat 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translateY(0px) rotate(0deg); }
+      100% { transform: translateY(-15px) rotate(5deg); }
+    }
+
+    .logo-text {
+      font-size: 3.5rem;
+      font-weight: 800;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 2px;
+    }
+
+    .splash-progress {
+      width: 300px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-bar {
+      position: absolute;
+      height: 100%;
+      width: 0%;
+      background: var(--gradient-primary);
+      animation: loadProgress 2.5s ease-out forwards;
+    }
+
+    @keyframes loadProgress {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+
+    @keyframes splashOut {
+      to {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+
+    /* =====================
+       NAVBAR
+    ====================== */
+    .navbar {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 95%;
+      max-width: 1200px;
+      background: rgba(15, 15, 25, 0.8);
+      backdrop-filter: blur(20px);
+      border-radius: var(--radius-xl);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid var(--glass-border);
+      z-index: 100;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: white;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--gradient-primary);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-link {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      position: relative;
+      padding: 0.5rem 0;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: white;
+    }
+
+    .nav-link.active {
+      color: var(--primary);
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--gradient-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* =====================
+       MAIN LAYOUT
+    ====================== */
+    .container {
+      padding: 100px 32px 32px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 2rem;
+      height: calc(100vh - 180px);
+    }
+
+    /* =====================
+       SIDEBAR
+    ====================== */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      height: 100%;
+    }
+
+    .sidebar-card {
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-2xl);
+      padding: 1.5rem;
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card-title i {
+      color: var(--primary);
+    }
+
+    .subject-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .subject-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.25rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: var(--radius-xl);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .subject-chip:hover {
+      background: rgba(0, 212, 255, 0.1);
+      border-color: var(--primary);
+      transform: translateX(5px);
+    }
+
+    .subject-chip.active {
+      background: rgba(0, 212, 255, 0.15);
+      border-color: var(--primary);
+    }
+
+    .subject-chip.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--primary);
+    }
+
+    .subject-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .subject-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-lg);
+      background: rgba(0, 212, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+    }
+
+    .subject-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .subject-name {
+      font-weight: 500;
+      font-size: 1rem;
+    }
+
+    .subject-stats {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+
+    .lecture-count {
+      background: var(--gradient-primary);
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* PROGRESS WIDGET */
+    .progress-ring {
+      width: 100px;
+      height: 100px;
+      position: relative;
+      margin: 0 auto 1rem;
+    }
+
+    .ring-circle {
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.1);
+      stroke-width: 8;
+      stroke-linecap: round;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 8;
+      stroke-linecap: round;
+      stroke-dasharray: 282.6;
+      stroke-dashoffset: 282.6;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+      animation: progressFill 1.5s ease-out forwards;
+    }
+
+    .progress-value {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    @keyframes progressFill {
+      to {
+        stroke-dashoffset: var(--progress);
+      }
+    }
+
+    /* =====================
+       CONTENT AREA
+    ====================== */
+    .content-area {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      height: 100%;
+      overflow-y: auto;
+      padding-right: 0.5rem;
+    }
+
+    .content-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .header-left h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.25rem;
+    }
+
+    .header-left p {
+      color: var(--text-dim);
+      font-size: 1rem;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .action-btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--glass-border);
+      color: white;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .action-btn:hover {
+      background: rgba(0, 212, 255, 0.1);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .action-btn.primary {
+      background: var(--gradient-primary);
+      border: none;
+      color: white;
+    }
+
+    /* LECTURE GRID */
+    .lecture-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      flex: 1;
+    }
+
+    .lecture-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-2xl);
+      overflow: hidden;
+      transition: all 0.4s ease;
+      position: relative;
+    }
+
+    .lecture-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--gradient-accent);
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      z-index: 2;
+    }
+
+    .card-media {
+      height: 160px;
+      width: 100%;
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(123, 97, 255, 0.2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.3));
+    }
+
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 1;
+    }
+
+    .lecture-card:hover .play-overlay {
+      opacity: 1;
+    }
+
+    .play-btn {
+      width: 60px;
+      height: 60px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.1);
+      background: white;
+    }
+
+    .card-content {
+      padding: 1.5rem;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      color: white;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-dim);
+      font-size: 0.9rem;
+    }
+
+    .meta-item i {
+      color: var(--primary);
+    }
+
+    /* =====================
+       MODAL PLAYER
+    ====================== */
+    .modal-player {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.95);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1rem;
+    }
+
+    .player-container {
+      width: 100%;
+      max-width: 1200px;
+      background: rgba(20, 20, 30, 0.95);
+      border-radius: var(--radius-2xl);
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 25px 50px -12px rgba(0, 212, 255, 0.2);
+    }
+
+    .player-header {
+      padding: 1.5rem 2rem;
+      background: rgba(0, 0, 0, 0.3);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .player-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: white;
+    }
+
+    .player-close {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .player-close:hover {
+      background: var(--accent);
+      transform: rotate(90deg);
+    }
+
+    .player-body {
+      height: 600px;
+      position: relative;
+    }
+
+    .player-body video,
+    .player-body iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* =====================
+       FOOTER
+    ====================== */
+    .footer {
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--glass-border);
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.9rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-link {
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--primary);
+    }
+
+    /* =====================
+       RESPONSIVE
+    ====================== */
+    @media (max-width: 1024px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+      
+      .sidebar {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 1rem;
+      }
+      
+      .sidebar-card {
+        min-width: 300px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 100px 1rem 1rem;
+      }
+      
+      .navbar {
+        padding: 0.75rem 1rem;
+        top: 10px;
+      }
+      
+      .nav-links {
+        display: none;
+      }
+      
+      .lecture-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      }
+      
+      .header-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+      
+      .content-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .lecture-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .player-body {
+        height: 300px;
+      }
+      
+      .logo-text {
+        font-size: 2.5rem;
+      }
+    }
+
+    /* ANIMATIONS */
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-in {
+      animation: slideUp 0.5s ease forwards;
+    }
+
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+  </style>
+</head>
+<body>
+
+  <!-- SPLASH SCREEN -->
+  <div id="splash">
+    <div class="splash-logo">
+      
+      
+    </div>
+    <p style="color: var(--text-dim); margin-bottom: 1rem;">Launching Next-Gen Learning Platform</p>
+    <div class="splash-progress">
+      <div class="progress-bar"></div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="#" class="nav-brand">
+      <div class="brand-icon">VIP</div>
+      <span>STUDY</span>
+    </a>
+    
+    <div class="nav-links">
+      <a href="#" class="nav-link active">
+        <i class="fas fa-graduation-cap"></i> Learning
+      </a>
+      <a href="#" class="nav-link">
+        <i class="fas fa-rocket"></i> Challenges
+      </a>
+      <a href="#" class="nav-link">
+        <i class="fas fa-trophy"></i> Achievements
+      </a>
+      <a href="#" class="nav-link">
+        <i class="fas fa-users"></i> Community
+      </a>
+      <div class="user-avatar">JD</div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="container">
+    <div class="dashboard">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-card animate-in">
+          <div class="card-header">
+            <h3 class="card-title">
+              <i class="fas fa-atom"></i> SELECT Subject 
+            </h3>
+            
+          </div>
+          <div class="subject-list">
+            <div class="subject-chip active" onclick="loadSubject('TECHNICIAN')">
+              <div class="subject-info">
+                <div class="subject-icon">
+                  <i class="fas fa-atom"></i>
+                </div>
+                <div class="subject-text">
+                  <div class="subject-name">TECHNICIAN GRADE-I</div>
+                 
+                </div>
+              </div>
+              
+            </div>
+            
+            <div class="subject-chip" onclick="loadSubject('BSED')">
+              <div class="subject-info">
+                <div class="subject-icon">
+                  <i class="fas fa-dna"></i>
+                </div>
+                <div class="subject-text">
+                  <div class="subject-name">BSED 2025</div>
+                 
+                </div>
+              </div>
+            
+            </div>
+            
+            <div class="subject-chip" onclick="loadSubject('BASICSCIENCE')">
+              <div class="subject-info">
+                <div class="subject-icon">
+                 <i class="fas fa-dna"></i>
+                </div>
+                <div class="subject-text">
+                  <div class="subject-name">BASIC SCIENCE AND ENGINEERING DRAWING</div>
+                 
+                </div>
+              </div>
+           
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-card animate-in delay-1">
+          <div class="card-header">
+            <h3 class="card-title">
+              <i class="fas fa-chart-line"></i> Progress
+            </h3>
+          </div>
+          <div class="progress-ring">
+            <svg viewBox="0 0 100 100" class="ring-circle">
+              <circle cx="50" cy="50" r="45"></circle>
+              <circle cx="50" cy="50" r="45" class="ring-progress" 
+                      style="--progress: 169.56;"></circle>
+            </svg>
+            <div class="progress-value">60%</div>
+          </div>
+          <p style="text-align: center; color: var(--text-dim); font-size: 0.9rem;">
+            Overall Learning Progress
+          </p>
+        </div>
+      </aside>
+
+      <!-- CONTENT AREA -->
+      <main class="content-area">
+        <div class="content-header animate-in delay-2">
+          <div class="header-left">
+            <h1 id="subjectTitle">YOUR SELECTED SUBJECT</h1>
+            
+          </div>
+          <div class="header-actions">
+       
+           
+           
+            </button>
+          </div>
+        </div>
+
+        <div class="lecture-grid" id="lectureContainer">
+          <!-- Lectures will load here -->
+        </div>
+      </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer animate-in delay-4">
+      <div class="footer-links">
+        <a href="#" class="footer-link">About</a>
+        <a href="#" class="footer-link">Careers</a>
+        <a href="#" class="footer-link">Privacy</a>
+        <a href="#" class="footer-link">Terms</a>
+        <a href="#" class="footer-link">Help</a>
+      </div>
+      <p>&copy; 2023 ProCourse X. Next-Generation Learning Platform.</p>
+    </footer>
+  </div>
+
+  <!-- MODAL PLAYER -->
+  <div class="modal-player" id="playerModal">
+    <div class="player-container">
+      <div class="player-header">
+        <h3 class="player-title" id="playerTitle"></h3>
+        <button class="player-close" onclick="closePlayer()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="player-body" id="playerBody"></div>
+    </div>
+  </div>
+
+  <script>
+   // Course Data
+    const courseData = {
+      TECHNICIAN : [
+       { title: 'Lecture 1 ', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/669?hash=AgAD5g' },
+          { title: 'Lecture 2 ', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/672?hash=AgAD6g' },
+           { title: 'Lecture 3 ', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/674?hash=AgAD7A' },
+            { title: 'Lecture 4 ', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/671?hash=AgAD7g' },
+          { title: 'Lecture 5 ', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/677?hash=AgAD6A' },
+           { title: 'Lecture 6 ', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/679?hash=AgAD9g' },
+            { title: 'Lecture  7', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/681?hash=AgAD8g' },
+          { title: 'Lecture  8', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/683?hash=AgAD9A' },
+           { title: 'Lecture 9 ', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/685?hash=AgAD8A' },
+            { title: 'Lecture  10', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/687?hash=AgAD-A' },
+          { title: 'Lecture  11 ', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/689?hash=AgAD_A' },
+           { title: 'Lecture  12 ', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/691?hash=AgAD_g' },
+            { title: 'Lecture   13', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/693?hash=AgAD-g' },
+          { title: 'Lecture 14 ', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/695?hash=AgAEBg' },
+           { title: 'Lecture  15', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/697?hash=AgADAg' },
+            { title: 'Lecture  16', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/699?hash=AgADBA' },
+          { title: 'Lecture  17', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/701?hash=AgADBw' },
+           { title: 'Lecture  18', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/703?hash=AgADDA' },
+            { title: 'Lecture  19', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/705?hash=AgAD0g' },
+          { title: 'Lecture  20', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/707?hash=AgADCg' },
+           { title: 'Lecture  21', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/709?hash=AgAD0A' },
+            { title: 'Lecture 22 ', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/711?hash=AgAD1A' },
+          { title: 'Lecture  23', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/713?hash=AgAD1w' },
+           { title: 'Lecture 24 ', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/715?hash=AgAD2w' },
+            { title: 'Lecture  25', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/717?hash=AgAD2Q' },
+          { title: 'Lecture  26 ', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/719?hash=AgAD4Q' },
+           { title: 'Lecture  27', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/721?hash=AgAD4w' },
+            { title: 'Lecture  28', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/723?hash=AgAD3w' },
+          { title: 'Lecture  29', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/725?hash=AgAD3Q' },
+           { title: 'Lecture 30 ', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/727?hash=AgAD5Q' },
+           
+         { title: 'Lecture 31', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/729?hash=AgAD5w' },
+          { title: 'Lecture 32', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/731?hash=AgAD6Q' },
+           { title: 'Lecture 34', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/733?hash=AgADKw' },
+            { title: 'Lecture 35', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/735?hash=AgAD7A' },
+             { title: 'Lecture 36', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/737?hash=AgAD7g' },
+              { title: 'Lecture 37', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/739?hash=AgAD8A' },
+ 
+         { title: 'Lecture 38', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/741?hash=AgAD8g' },
+          { title: 'Lecture 39', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/743?hash=AgAD9A' },
+           { title: 'Lecture 40', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/745?hash=AgAD_A' },
+            { title: 'Lecture 41', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/747?hash=AgAD9g' },
+             { title: 'Lecture 42', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/749?hash=AgAD-g' },
+              { title: 'Lecture 43', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/751?hash=AgADMA' },
+ 
+         { title: 'Lecture 44', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/753?hash=AgADLQ' },
+          { title: 'Lecture 45', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/755?hash=AgAECQ' },
+           { title: 'Lecture 46', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/757?hash=AgADMQ' },
+            { title: 'Lecture 47', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/759?hash=AgADNA' },
+             { title: 'Lecture 48', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/761?hash=AgADNg' },
+              { title: 'Lecture 49' , type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/763?hash=AgADPg' },
+ 
+         { title: 'Lecture 50', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/765?hash=AgADPA' },
+          { title: 'Lecture 51', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/767?hash=AgADQw' },
+           { title: 'Lecture 52', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/769?hash=AgADQA' },
+            { title: 'Lecture 53', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/771?hash=AgADRQ' },
+             { title: 'Lecture 54', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/771?hash=AgADRQ' },
+              { title: 'Lecture 55', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/775?hash=AgADSQ' },
+              
+         { title: 'Lecture 57', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/777?hash=AgADRw' },
+          { title: 'Lecture 58', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/779?hash=AgADUA' },
+           { title: 'Lecture 59', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/781?hash=AgADVA' },
+            { title: 'Lecture 60', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/783?hash=AgADVg' },
+             { title: 'Lecture 61', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/785?hash=AgADUg' },
+              { title: 'Lecture 62', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/787?hash=AgADWA' },
+ 
+         { title: 'Lecture 63', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/788?hash=AgADXw' },
+          { title: 'Lecture 64', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/791?hash=AgADWw' },
+           { title: 'Lecture 65', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/793?hash=AgADXQ' },
+            { title: 'Lecture 66', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/795?hash=AgADZQ' },
+             { title: 'Lecture 67', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/797?hash=AgADYQ' },
+              { title: 'Lecture 68', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/799?hash=AgADYw' },
+ 
+         { title: 'Lecture 69', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/801?hash=AgADaA' },
+          { title: 'Lecture 70', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/803?hash=AgADcg' },
+           { title: 'Lecture 71', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/805?hash=AgADbg' },
+            { title: 'Lecture 72', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/807?hash=AgADaw' },
+             { title: 'Lecture 73', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/809?hash=AgADcA' },
+              { title: 'Lecture 74', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/811?hash=AgADcw' },
+              
+         { title: 'Lecture 75', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/813?hash=AgADdw' },
+          { title: 'Lecture 76', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/815?hash=AgADgA' },
+           { title: 'Lecture 77', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/817?hash=AgADew' },
+            { title: 'Lecture 78', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/819?hash=AgADhg' },
+             { title: 'Lecture 79', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/821?hash=AgADgg' },
+              
+ 
+ 
+                 ],
+      BSED: [
+      { title: 'Lecture 1', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/823?hash=AgADiA' },
+ 
+         { title: 'Lecture 2', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/825?hash=AgADhA' },
+          { title: 'Lecture 3', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/827?hash=AgADkw' },
+           { title: 'Lecture 4', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/829?hash=AgADig' },
+            { title: 'Lecture 5', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/831?hash=AgADjw' },
+             { title: 'Lecture 6', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/833?hash=AgADkQ' },
+              { title: 'Lecture 7', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/835?hash=AgADmA' },
+ 
+         { title: 'Lecture 8', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/837?hash=AgADrg' },
+          { title: 'Lecture 9', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/839?hash=AgADqA' },
+           { title: 'Lecture 10', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/841?hash=AgADmg' },
+            { title: 'Lecture 11', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/843?hash=AgADrg' },
+             { title: 'Lecture 12', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/845?hash=AgADtQ' },
+              { title: 'Lecture 13', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/847?hash=AgADsQ' },
+ 
+         { title: 'Lecture 14', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/849?hash=AgADsw' },
+          { title: 'Lecture 15', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/851?hash=AgADug' },
+           { title: 'Lecture 16', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/853?hash=AgADuA' },
+            { title: 'Lecture 17', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/855?hash=AgADOQ' },
+             { title: 'Lecture 18', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/857?hash=AgADvA' },
+              { title: 'Lecture 19', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/859?hash=AgADwA' },
+              
+         { title: 'Lecture 20', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/861?hash=AgADvg' },
+          { title: 'Lecture 21', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/863?hash=AgADxA' },
+           { title: 'Lecture 22', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/865?hash=AgADwg' },
+            { title: 'Lecture 23', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/867?hash=AgADxw' },
+             { title: 'Lecture 24', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/869?hash=AgADQg' },
+              { title: 'Lecture 25', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/871?hash=AgADyQ' },
+ 
+         { title: 'Lecture 26', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/873?hash=AgADzw' },
+          { title: 'Lecture 27', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/875?hash=AgADzQ' },
+           { title: 'Lecture 28', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/877?hash=AgADyw' },
+            { title: 'Lecture 29', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/879?hash=AgAD0w' },
+             { title: 'Lecture 30', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/881?hash=AgAD0Q' },
+              { title: 'Lecture 31', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/883?hash=AgAD1Q' },
+ 
+         { title: 'Lecture 32', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/885?hash=AgAD1w' },
+          { title: 'Lecture 33', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/887?hash=AgADUQ' },
+           { title: 'Lecture 34', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/889?hash=AgAD2Q' },
+            { title: 'Lecture 35', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/891?hash=AgAD3A' },
+             { title: 'Lecture 36', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/893?hash=AgAD3w' },
+              
+ 
+      ],
+   
+  
+        BASICSCIENCE : [
+      
+         { title: 'Lecture 1', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/897?hash=AgAD6A' },
+          { title: 'Lecture 2', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/899?hash=AgAD5g' },
+           { title: 'Lecture 3', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/901?hash=AgAD8Q' },
+            { title: 'Lecture 4', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/903?hash=AgAD6g' },
+             { title: 'Lecture 5', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/905?hash=AgAD7Q' },
+              { title: 'Lecture 6', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/907?hash=AgAD9Q' },
+              
+         { title: 'Lecture 7', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/909?hash=AgAD-Q' },
+          { title: 'Lecture 8', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/911?hash=AgAD_A' },
+           { title: 'Lecture 9', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/913?hash=AgAD9w' },
+            { title: 'Lecture 10', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/915?hash=AgADBQ' },
+             { title: 'Lecture 11', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/917?hash=AgADBw' },
+              { title: 'Lecture 12', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/919?hash=AgADDg' },
+ 
+         { title: 'Lecture 13', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/921?hash=AgADCQ' },
+          { title: 'Lecture 14', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/923?hash=AgADCw' },
+           { title: 'Lecture 14', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/925?hash=AgADEA' },
+            { title: 'Lecture 15', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/927?hash=AgADAQ' },
+             { title: 'Lecture 16', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/929?hash=AgADFA' },
+              { title: 'Lecture 17', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/931?hash=AgADEg' },
+ 
+         { title: 'Lecture 18', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/933?hash=AgADBQ' },
+          { title: 'Lecture 19', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/935?hash=AgADBw' },
+           { title: 'Lecture 20', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/937?hash=AgADDA' },
+            { title: 'Lecture 21', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/939?hash=AgADCQ' },
+             { title: 'Lecture 22', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/941?hash=AgADEQ' },
+              { title: 'Lecture 23', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/943?hash=AgADFQ' },
+ 
+         { title: 'Lecture 24', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/945?hash=AgADEw' },
+          { title: 'Lecture 25', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/947?hash=AgADDw' },
+           { title: 'Lecture 26', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/949?hash=AgADFw' },
+            { title: 'Lecture 27', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/951?hash=AgADGQ' },
+             { title: 'Lecture 28', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/953?hash=AgADGw' },
+              { title: 'Lecture 29', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/955?hash=AgADHQ' },
+              
+         { title: 'Lecture 30', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/957?hash=AgADIQ' },
+          { title: 'Lecture 31', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/959?hash=AgADHw' },
+           { title: 'Lecture 32', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/961?hash=AgADIw' },
+            { title: 'Lecture 33', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/963?hash=AgADJQ' },
+             { title: 'Lecture 34', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/965?hash=AgADKw' },
+              { title: 'Lecture 35', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/967?hash=AgADJg' },
+ 
+         { title: 'Lecture 36', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/969?hash=AgADMA' },
+          { title: 'Lecture 37', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/971?hash=AgADMg' },
+           { title: 'Lecture 38', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/973?hash=AgADLg' },
+            { title: 'Lecture 39', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/975?hash=AgADNA' },
+             { title: 'Lecture 40', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/977?hash=AgADOg' },
+              { title: 'Lecture 41', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/979?hash=AgADNg' },
+ 
+         { title: 'Lecture 42', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/981?hash=AgADOA' },
+          { title: 'Lecture 43', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/983?hash=AgADPA' },
+           { title: 'Lecture 44', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/985?hash=AgADQg' },
+            { title: 'Lecture 45', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/987?hash=AgADRw' },
+             { title: 'Lecture 46', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/989?hash=AgADRQ' },
+              { title: 'Lecture 47', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/991?hash=AgADQA' },
+              
+         { title: 'Lecture 48', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/993?hash=AgADSQ' },
+          { title: 'Lecture 49', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/995?hash=AgADTw' },
+           { title: 'Lecture 50' , type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/997?hash=AgADTQ' },
+            { title: 'Lecture 51', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/999?hash=AgADSw' },
+             { title: 'Lecture 52', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/1001?hash=AgADWA' },
+              { title: 'Lecture 53', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/1003?hash=AgADVg' },
+ 
+         { title: 'Lecture 54', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/1005?hash=AgADUw' },
+          { title: 'Lecture 55', type: 'video', src: 'https://av-file-to-link-pro-3a5qd.sevalla.app/1007?hash=AgADWA' },
+         
+ 
+ 
+ 
+      ]
+     };
+
+    
+
+    // DOM Elements
+    const subjectTitle = document.getElementById('subjectTitle');
+    const lectureContainer = document.getElementById('lectureContainer');
+    const subjectChips = document.querySelectorAll('.subject-chip');
+
+    // Load Subject Function
+    function loadSubject(subject) {
+      // Update active chip
+      subjectChips.forEach(chip => {
+        chip.classList.remove('active');
+        if (chip.querySelector('.subject-name').textContent === subject) {
+          chip.classList.add('active');
+        }
+      });
+      
+      // Update title
+      subjectTitle.textContent = `${subject} Masterclass`;
+      
+      // Clear container with animation
+      lectureContainer.innerHTML = '';
+      lectureContainer.style.opacity = '0.5';
+      
+      // Show loading state
+      setTimeout(() => {
+        lectureContainer.innerHTML = '';
+        lectureContainer.style.opacity = '1';
+        
+        if (courseData[subject]) {
+          courseData[subject].forEach((lecture, index) => {
+            const card = document.createElement('div');
+            card.className = 'lecture-card animate-in';
+            card.style.animationDelay = `${index * 0.1}s`;
+            
+            card.innerHTML = `
+              <div class="card-badge">${lecture.type.toUpperCase()}</div>
+              <div class="card-media">
+                <div class="play-overlay">
+                  <div class="play-btn" onclick="openPlayer('${lecture.title}', '${lecture.type}', '${lecture.src}')">
+                    <i class="fas fa-play"></i>
+                  </div>
+                </div>
+                <i class="fas fa-play-circle" style="font-size: 3rem; color: rgba(255,255,255,0.2);"></i>
+              </div>
+              <div class="card-content">
+                <h3 class="card-title">${lecture.title}</h3>
+                <p style="color: var(--text-dim); font-size: 0.9rem; line-height: 1.5;">
+                  ${lecture.description}
+                </p>
+                <div class="card-meta">
+                  <div class="meta-item">
+                    <i class="far fa-clock"></i>
+                    <span>${lecture.duration}</span>
+                  </div>
+                  <div class="meta-item">
+                    <i class="far fa-play-circle"></i>
+                    <span>Watch Now</span>
+                  </div>
+                </div>
+              </div>
+            `;
+            
+            lectureContainer.appendChild(card);
+          });
+        }
+      }, 300);
+    }
+
+    // Open Player Function
+    function openPlayer(title, type, src) {
+      if (!src || src.trim() === '') {
+        showNotification('This lecture is currently unavailable. Please try another one.', 'warning');
+        return;
+      }
+      
+      document.getElementById('playerTitle').textContent = title;
+      const playerBody = document.getElementById('playerBody');
+      
+      if (type === 'video') {
+        playerBody.innerHTML = `
+          <video controls autoplay style="width:100%;height:100%;">
+            <source src="${src}" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        `;
+      } else {
+        playerBody.innerHTML = `<iframe src="${src}" style="width:100%;height:100%;border:none;"></iframe>`;
+      }
+      
+      document.getElementById('playerModal').style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+
+    // Close Player Function
+    function closePlayer() {
+      document.getElementById('playerModal').style.display = 'none';
+      document.body.style.overflow = 'auto';
+      
+      const video = document.querySelector('#playerBody video');
+      if (video) {
+        video.pause();
+      }
+    }
+
+    // Notification Function
+    function showNotification(message, type = 'info') {
+      const notification = document.createElement('div');
+      notification.style.cssText = `
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        background: ${type === 'warning' ? 'rgba(255, 77, 141, 0.9)' : 'rgba(0, 212, 255, 0.9)'};
+        color: white;
+        padding: 1rem 1.5rem;
+        border-radius: var(--radius-lg);
+        z-index: 1001;
+        animation: slideUp 0.3s ease;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.2);
+        max-width: 300px;
+      `;
+      notification.textContent = message;
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        notification.style.opacity = '0';
+        notification.style.transform = 'translateX(100px)';
+        setTimeout(() => notification.remove(), 300);
+      }, 3000);
+    }
+
+    // Close modal on outside click
+    document.getElementById('playerModal').addEventListener('click', (e) => {
+      if (e.target.id === 'playerModal') {
+        closePlayer();
+      }
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closePlayer();
+      }
+    });
+
+    // Initialize with Physics loaded
+    setTimeout(() => {
+      loadSubject('Physics');
+    }, 3200);
+  </script>
+</body>
+</html>

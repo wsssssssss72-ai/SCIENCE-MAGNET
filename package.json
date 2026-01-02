@@ -1,0 +1,14 @@
+{
+  "name": "vipstudy-platform",
+  "version": "1.0.0",
+  "description": "VIP Study Platform for RG Vikramjeet - Mitra",
+  "main": "index.html",
+  "scripts": {
+    "start": "echo 'Static site - open index.html in browser'"
+  },
+  "keywords": ["education", "learning", "courses", "railway-exams"],
+  "author": "RG Vikramjeet - Mitra",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}
